@@ -1,0 +1,12 @@
+{% extends 'students/base.html' %}
+
+{% block content %}
+  <div class="card">
+    <h2>Welcome to the Student System</h2>
+    <p>Use this dashboard to view, add, and manage student records.</p>
+    <div class="home-actions">
+      <a class="button button-primary" href="{% url 'student_list' %}">View Students</a>
+      <a class="button button-secondary" href="{% url 'add_student' %}">Add New Student</a>
+    </div>
+  </div>
+{% endblock %}

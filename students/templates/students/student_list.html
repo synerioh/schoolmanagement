@@ -1,0 +1,25 @@
+{% extends 'students/base.html' %}
+
+{% block content %}
+  <div class="card">
+    <h2>Student List</h2>
+    {% if students %}
+      <ul class="student-list">
+        {% for student in students %}
+          <li class="student-item">
+            <div>
+              <a href="{% url 'student_detail' student.pk %}"><strong>{{ student.name }}</strong></a>
+              <span>{{ student.age }} years old · Grade {{ student.grade }}</span>
+            </div>
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+              <a class="button button-secondary" href="{% url 'edit_student' student.pk %}">Edit</a>
+              <a class="button button-tertiary" href="{% url 'delete_student' student.pk %}">Delete</a>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="message">No students have been added yet. Click "Add Student" to create the first record.</p>
+    {% endif %}
+  </div>
+{% endblock %}

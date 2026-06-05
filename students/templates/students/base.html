@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student System</title>
+  <link rel="stylesheet" href="{% static 'students/style.css' %}">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="site-branding">
+        <h1>Student System</h1>
+        <p>Manage student records with ease.</p>
+      </div>
+      <nav class="site-nav">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'student_list' %}">Students</a>
+        <a href="{% url 'add_student' %}">Add Student</a>
+      </nav>
+    </header>
+
+    <main class="content-area">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <p>Student system demo · Django</p>
+    </footer>
+  </div>
+</body>
+</html>

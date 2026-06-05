@@ -1,0 +1,14 @@
+{% extends 'students/base.html' %}
+
+{% block content %}
+  <div class="card">
+    <h2>{{ student.name }}</h2>
+    <p><strong>Age:</strong> {{ student.age }}</p>
+    <p><strong>Grade:</strong> {{ student.grade }}</p>
+    <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.5rem;">
+      <a href="{% url 'edit_student' student.pk %}" class="button">Edit</a>
+      <a href="{% url 'delete_student' student.pk %}" class="button button-secondary">Delete</a>
+      <a href="{% url 'student_list' %}" class="button button-tertiary">Back to list</a>
+    </div>
+  </div>
+{% endblock %}
