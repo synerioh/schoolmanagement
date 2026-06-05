@@ -1,0 +1,13 @@
+{% extends 'students/base.html' %}
+
+{% block content %}
+  <div class="card narrow">
+    <h2>Delete Class</h2>
+    <p>Are you sure you want to delete <strong>{{ academic_class.class_code }} - {{ academic_class.class_name }}</strong>?</p>
+    <form method="POST" class="button-row">
+      {% csrf_token %}
+      <button type="submit">Yes, delete</button>
+      <a class="button button-tertiary" href="{% url 'class_detail' academic_class.pk %}">Cancel</a>
+    </form>
+  </div>
+{% endblock %}
