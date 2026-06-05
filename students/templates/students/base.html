@@ -4,29 +4,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student System</title>
+  <title>Student Management System</title>
   <link rel="stylesheet" href="{% static 'students/style.css' %}">
 </head>
 <body>
   <div class="site-shell">
     <header class="site-header">
       <div class="site-branding">
-        <h1>Student System</h1>
-        <p>Manage student records with ease.</p>
+        <h1>SMS</h1>
+        <p>Role-based student management</p>
       </div>
       <nav class="site-nav">
         <a href="{% url 'home' %}">Home</a>
-        <a href="{% url 'student_list' %}">Students</a>
-        <a href="{% url 'add_student' %}">Add Student</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'dashboard' %}">Dashboard</a>
+          <a href="{% url 'class_list' %}">Classes</a>
+          {% if user.profile.role == 'admin' or user.is_staff %}
+            <a href="{% url 'user_management' %}">Accounts</a>
+            <a href="{% url 'student_list' %}">Legacy Students</a>
+          {% endif %}
+          <a href="{% url 'profile' %}">Profile</a>
+          <a href="{% url 'logout' %}">Logout</a>
+        {% else %}
+          <a href="{% url 'login' %}">Login</a>
+          <a href="{% url 'register_student' %}">Student Register</a>
+          <a href="{% url 'register_teacher' %}">Teacher Register</a>
+        {% endif %}
       </nav>
     </header>
 
     <main class="content-area">
+      {% if messages %}
+        <div class="messages">
+          {% for message in messages %}
+            <div class="message message-{{ message.tags }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
       {% block content %}{% endblock %}
     </main>
 
     <footer class="site-footer">
-      <p>Student system demo · Django</p>
+      <p>Student Management System · Django</p>
     </footer>
   </div>
 </body>

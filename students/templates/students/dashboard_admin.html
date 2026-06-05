@@ -1,0 +1,54 @@
+{% extends 'students/base.html' %}
+
+{% block content %}
+  <div class="page-title">
+    <div>
+      <p class="eyebrow">Admin Dashboard</p>
+      <h2>System Overview</h2>
+    </div>
+    <a class="button" href="{% url 'class_create' %}">Create Class</a>
+  </div>
+
+  <section class="stats-grid">
+    <div class="stat"><span>Total Students</span><strong>{{ stats.students }}</strong></div>
+    <div class="stat"><span>Total Teachers</span><strong>{{ stats.teachers }}</strong></div>
+    <div class="stat"><span>Total Classes</span><strong>{{ stats.classes }}</strong></div>
+    <div class="stat"><span>Total Enrollments</span><strong>{{ stats.enrollments }}</strong></div>
+    <div class="stat"><span>Pending Accounts</span><strong>{{ stats.pending }}</strong></div>
+    <div class="stat"><span>Active Accounts</span><strong>{{ stats.active }}</strong></div>
+  </section>
+
+  <div class="card">
+    <div class="section-header">
+      <h3>Pending Accounts</h3>
+      <a href="{% url 'user_management' %}">Manage all</a>
+    </div>
+    {% if pending_users %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Email</th><th>Role</th><th>Action</th></tr>
+          </thead>
+          <tbody>
+            {% for account in pending_users %}
+              <tr>
+                <td>{{ account.get_full_name|default:account.email }}</td>
+                <td>{{ account.email }}</td>
+                <td>{{ account.profile.get_role_display }}</td>
+                <td>
+                  <form method="POST" action="{% url 'activate_user' account.pk %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{% url 'dashboard' %}">
+                    <button type="submit" class="button-small">Activate</button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="message">No accounts are waiting for activation.</p>
+    {% endif %}
+  </div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'students/base.html' %}
+
+{% block content %}
+  <div class="card narrow">
+    <h2>{{ title }}</h2>
+    <form method="POST" class="form-grid">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Save Class</button>
+    </form>
+  </div>
+{% endblock %}

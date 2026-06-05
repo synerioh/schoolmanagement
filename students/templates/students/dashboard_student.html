@@ -1,0 +1,46 @@
+{% extends 'students/base.html' %}
+
+{% block content %}
+  <div class="page-title">
+    <div>
+      <p class="eyebrow">Student Dashboard</p>
+      <h2>Your Classes</h2>
+    </div>
+    <a class="button" href="{% url 'class_list' %}">Browse Classes</a>
+  </div>
+
+  <div class="two-column">
+    <section class="card">
+      <h3>Enrolled Classes</h3>
+      {% for academic_class in enrolled_classes %}
+        <div class="list-row">
+          <div>
+            <strong>{{ academic_class.class_code }}</strong>
+            <span>{{ academic_class.class_name }}</span>
+          </div>
+          <a href="{% url 'class_detail' academic_class.pk %}">Open</a>
+        </div>
+      {% empty %}
+        <p class="message">You have not enrolled in a class yet.</p>
+      {% endfor %}
+    </section>
+    <section class="card">
+      <h3>Available Classes</h3>
+      {% for academic_class in available_classes %}
+        <div class="list-row">
+          <div>
+            <strong>{{ academic_class.class_code }}</strong>
+            <span>{{ academic_class.class_name }}</span>
+          </div>
+          <form method="POST" action="{% url 'enroll_class' academic_class.pk %}">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{% url 'dashboard' %}">
+            <button type="submit" class="button-small">Enroll</button>
+          </form>
+        </div>
+      {% empty %}
+        <p class="message">No additional classes are available.</p>
+      {% endfor %}
+    </section>
+  </div>
+{% endblock %}

@@ -1,12 +1,22 @@
 {% extends 'students/base.html' %}
 
 {% block content %}
-  <div class="card">
-    <h2>Welcome to the Student System</h2>
-    <p>Use this dashboard to view, add, and manage student records.</p>
-    <div class="home-actions">
-      <a class="button button-primary" href="{% url 'student_list' %}">View Students</a>
-      <a class="button button-secondary" href="{% url 'add_student' %}">Add New Student</a>
+  <section class="hero-panel">
+    <div>
+      <p class="eyebrow">Professional SMS 1.0</p>
+      <h2>Student Management System</h2>
+      <p>Manage activation, classes, teacher assignments, and student enrollments from one clean dashboard.</p>
+      <div class="home-actions">
+        <a class="button button-primary" href="{% url 'login' %}">Login</a>
+        <a class="button button-secondary" href="{% url 'register_student' %}">Student Registration</a>
+        <a class="button button-tertiary" href="{% url 'register_teacher' %}">Teacher Registration</a>
+      </div>
     </div>
-  </div>
+    <div class="hero-summary" aria-label="System modules">
+      <span>Admin Activation</span>
+      <span>Class Management</span>
+      <span>Teacher Classes</span>
+      <span>Student Enrollment</span>
+    </div>
+  </section>
 {% endblock %}

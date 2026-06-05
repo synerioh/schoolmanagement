@@ -1,0 +1,50 @@
+{% extends 'students/base.html' %}
+
+{% block content %}
+  <div class="page-title">
+    <div>
+      <p class="eyebrow">{{ academic_class.class_code }}</p>
+      <h2>{{ academic_class.class_name }}</h2>
+    </div>
+    {% if user.profile.role == 'admin' or user.is_staff %}
+      <div class="button-row">
+        <a class="button button-secondary" href="{% url 'class_update' academic_class.pk %}">Edit</a>
+        <a class="button button-tertiary" href="{% url 'class_delete' academic_class.pk %}">Delete</a>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="two-column">
+    <section class="card">
+      <h3>Class Information</h3>
+      <p>{{ academic_class.description|default:"No description provided." }}</p>
+      <p><strong>Teacher:</strong> {{ academic_class.teacher.get_full_name|default:academic_class.teacher.email|default:"Unassigned" }}</p>
+      {% if user.profile.role == 'student' %}
+        {% if is_enrolled %}
+          <form method="POST" action="{% url 'drop_class' academic_class.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="button-secondary">Drop Class</button>
+          </form>
+        {% else %}
+          <form method="POST" action="{% url 'enroll_class' academic_class.pk %}">
+            {% csrf_token %}
+            <button type="submit">Enroll</button>
+          </form>
+        {% endif %}
+      {% endif %}
+    </section>
+    <section class="card">
+      <h3>Enrolled Students</h3>
+      {% for enrollment in enrollments %}
+        <div class="list-row">
+          <div>
+            <strong>{{ enrollment.student.get_full_name|default:enrollment.student.email }}</strong>
+            <span>{{ enrollment.student.email }}</span>
+          </div>
+        </div>
+      {% empty %}
+        <p class="message">No students are enrolled yet.</p>
+      {% endfor %}
+    </section>
+  </div>
+{% endblock %}

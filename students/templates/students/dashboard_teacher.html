@@ -1,0 +1,27 @@
+{% extends 'students/base.html' %}
+
+{% block content %}
+  <div class="page-title">
+    <div>
+      <p class="eyebrow">Teacher Dashboard</p>
+      <h2>Assigned Classes</h2>
+    </div>
+    <div class="summary-pill">{{ total_students }} enrolled students</div>
+  </div>
+
+  <div class="class-grid">
+    {% for academic_class in classes %}
+      <article class="card class-card">
+        <span class="code">{{ academic_class.class_code }}</span>
+        <h3>{{ academic_class.class_name }}</h3>
+        <p>{{ academic_class.description|default:"No description provided." }}</p>
+        <div class="card-actions">
+          <span>{{ academic_class.total_students }} students</span>
+          <a href="{% url 'class_detail' academic_class.pk %}">View roster</a>
+        </div>
+      </article>
+    {% empty %}
+      <div class="card"><p class="message">No classes have been assigned yet.</p></div>
+    {% endfor %}
+  </div>
+{% endblock %}

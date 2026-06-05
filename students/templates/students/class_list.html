@@ -1,0 +1,43 @@
+{% extends 'students/base.html' %}
+
+{% block content %}
+  <div class="page-title">
+    <div>
+      <p class="eyebrow">Classes</p>
+      <h2>Class Management</h2>
+    </div>
+    {% if user.profile.role == 'admin' or user.is_staff %}
+      <a class="button" href="{% url 'class_create' %}">Create Class</a>
+    {% endif %}
+  </div>
+
+  <div class="class-grid">
+    {% for academic_class in classes %}
+      <article class="card class-card">
+        <span class="code">{{ academic_class.class_code }}</span>
+        <h3>{{ academic_class.class_name }}</h3>
+        <p>{{ academic_class.description|default:"No description provided." }}</p>
+        <div class="meta-line">Teacher: {{ academic_class.teacher.get_full_name|default:academic_class.teacher.email|default:"Unassigned" }}</div>
+        <div class="card-actions">
+          <span>{{ academic_class.total_students }} students</span>
+          <a href="{% url 'class_detail' academic_class.pk %}">Details</a>
+        </div>
+        {% if user.profile.role == 'student' %}
+          {% if academic_class.pk in enrolled_ids %}
+            <form method="POST" action="{% url 'drop_class' academic_class.pk %}">
+              {% csrf_token %}
+              <button type="submit" class="button-secondary">Drop</button>
+            </form>
+          {% else %}
+            <form method="POST" action="{% url 'enroll_class' academic_class.pk %}">
+              {% csrf_token %}
+              <button type="submit">Enroll</button>
+            </form>
+          {% endif %}
+        {% endif %}
+      </article>
+    {% empty %}
+      <div class="card"><p class="message">No classes have been created.</p></div>
+    {% endfor %}
+  </div>
+{% endblock %}

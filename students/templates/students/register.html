@@ -1,0 +1,13 @@
+{% extends 'students/base.html' %}
+
+{% block content %}
+  <div class="card narrow">
+    <h2>{{ title }}</h2>
+    <p class="message">New accounts are inactive until an administrator approves them.</p>
+    <form method="POST" class="form-grid">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Create Account</button>
+    </form>
+  </div>
+{% endblock %}
